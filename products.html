@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - NEXTERA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #111;
+            --secondary: #fff;
+            --accent: #ff0000;
+            --text: #333;
+            --light-gray: #f5f5f5;
+            --dark-gray: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .header-icons a {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .header-icons a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .products-page-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            padding: 1.5rem;
+            background-color: var(--secondary);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-group h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-gray);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-group h3 .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .filter-group.active h3 .toggle-icon {
+            transform: rotate(90deg);
+        }
+
+        .filter-group ul {
+            list-style: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .filter-group.active ul {
+            max-height: 500px;
+            /* Adjust as needed for content */
+        }
+
+        .filter-group ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-group ul li a {
+            text-decoration: none;
+            color: var(--text);
+            transition: color 0.3s;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .filter-group ul li a:hover {
+            color: var(--accent);
+        }
+
+        .filter-group ul li a i {
+            margin-right: 0.5rem;
+            color: var(--dark-gray);
+        }
+
+        .main-products-area {
+            flex-grow: 1;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .products-header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        .sort-options {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sort-options label {
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+
+        .sort-options select {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            border: 1px solid var(--dark-gray);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--accent);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price .old-price {
+            text-decoration: line-through;
+            color: var(--dark-gray);
+            margin-right: 0.5rem;
+        }
+
+        .product-rating {
+            color: gold;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--accent);
+        }
+
+        /* Message Box */
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: var(--light-gray);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--dark-gray);
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .products-page-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                position: relative;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                padding: 1rem 2rem;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .sort-options {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                border-radius: 30px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-img {
+                height: 250px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">NEXTERA</a>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="specialeditionn.html">Special Edition</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                </ul>
+            </nav>
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="login.html"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="products-page-container">
+        <aside class="sidebar">
+            <div class="filter-group">
+                <h3>Categories <i class="fas fa-chevron-right toggle-icon"></i></h3>
+                <ul id="category-filter">
+                    <li><a href="#" data-filter="All">All Products</a></li>
+                    <li><a href="#" data-filter="Nike"> Nike</a></li>
+                    <li><a href="#" data-filter="Adidas"> Adidas</a></li>
+                    <li><a href="#" data-filter="Puma"> Puma</a></li>
+                    <li><a href="#" data-filter="Nation"> </i> Nation</a></li>
+
+                </ul>
+            </div>
+            <div class="filter-group">
+                <h3>Price <i class="fas fa-chevron-right toggle-icon"></i></h3>
+                <ul id="price-filter">
+                    <li><a href="#" data-filter-min="0" data-filter-max="1000">Under NPR 1000</a></li>
+                    <li><a href="#" data-filter-min="1000" data-filter-max="2500">NPR 1000 - NPR 2500</a></li>
+                    <li><a href="#" data-filter-min="2500" data-filter-max="5000">NPR 2500 - NPR 5000</a></li>
+                    <li><a href="#" data-filter-min="5000" data-filter-max="999999">Over NPR 5000</a></li>
+                </ul>
+            </div>
+            <div class="filter-group">
+                <h3>Size <i class="fas fa-chevron-right toggle-icon"></i></h3>
+                <ul id="size-filter">
+                    <li><a href="#" data-filter="XS">XS</a></li>
+                    <li><a href="#" data-filter="S">S</a></li>
+                    <li><a href="#" data-filter="M">M</a></li>
+                    <li><a href="#" data-filter="L">L</a></li>
+                    <li><a href="#" data-filter="XL">XL</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <section class="main-products-area">
+            <div class="products-header">
+                <h1>All Products</h1>
+                <div class="sort-options">
+                    <label for="sort">Sort By:</label>
+                    <select id="sort">
+                        <option value="featured">Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>NEXTERA</h3>
+                <p>High-performance sportswear designed for athletes who demand excellence in every movement.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#">Men's Collection</a></li>
+                    <li><a href="#">Women's Collection</a></li>
+                    <li><a href="#">Kids' Collection</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Product Care</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Store Locator</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 NEXTERA. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of
+                    Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for products
+        const productsData = [
+            {
+                name: "Manchester United",
+                category: "Adidas",
+                currentPrice: 1500,
+                oldPrice: 2000,
+                rating: 4.5,
+                tag: "New",
+                image: "https://assets.adidas.com/images/w_450,f_auto,q_auto/08f8a166436a41898e509b393a506e24_9366/JF1291_HM1.jpg"
+            },
+            {
+                name: "Real Madird",
+                category: "Adidas",
+                currentPrice: 2000,
+                oldPrice: null,
+                rating: 5,
+                tag: null,
+                image: "https://www.futbolemotion.com/imagescontenidos/lanzamientos/real-madrid-2025-kits/detalles/home/0-movil.jpg"
+            },
+            {
+                name: "Japan National Kit",
+                category: "Nation",
+                currentPrice: 1500,
+                oldPrice: 2000,
+                rating: 4,
+                tag: "Sale",
+                image: "https://media.wwdjapan.com/wp-content/uploads/2024/06/22151201/03_adidas_jfa_145093_4-5.jpg"
+            },
+            {
+                name: "Portugal",
+                category: "Nation",
+                currentPrice: 1800,
+                oldPrice: null,
+                rating: 5,
+                tag: null,
+                image: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_2000,h_2000/global/779193/01/dt01/fnd/PNA/fmt/png/Portugal-'25-Home-Replica-Big-Kids'-Soccer-Jersey"
+            },
+            {
+                name: "Ajax Away Kit 25/26",
+                category: "Adidas",
+                currentPrice: 2000,
+                oldPrice: null,
+                rating: 3,
+                tag: null,
+                image: "https://images.asos-media.com/products/adidas-football-ajax-25-26-away-jersey-in-blue/207834752-4?$n_640w$&wid=513&fit=constrain"
+            },
+            {
+                name: "Manchester United",
+                category: "Adidas",
+                currentPrice: 1500,
+                oldPrice: 2000,
+                rating: 4.5,
+                tag: "New",
+                image: "https://www.footballshirtculture.com/images/cwgallery/4088-manchester-united-25-26-adidas-away-kit/4088_manchester_united_25_26_adidas_away_kit_a.jpg"
+            },
+            {
+                name: "Juventus 25/26",
+                category: "Adidas",
+                currentPrice: 1500,
+                oldPrice: null,
+                rating: 4,
+                tag: null,
+                image: "https://images.asos-media.com/products/adidas-football-juventus-25-26-home-jersey-in-black-and-white/207834760-1-whiteblack?$n_750w$&wid=750&hei=750&fit=crop"
+            },
+            {
+                name: " Barcelona 25/26",
+                category: "Nike",
+                currentPrice:1500,
+                oldPrice: null,
+                rating: 4.5,
+                tag: null,
+                image: "https://static.nike.com/a/images/c_limit,w_592,f_auto/t_product_v1/db2b0c3d-546b-4230-9293-1d23d3deac1f/FCB+M+NK+DF+JSY+SS+STAD+HM.png"
+            },
+            {
+                name: "Chelsea 25/26",
+                category: "Nike",
+                currentPrice: 2000,
+                oldPrice: null,
+                rating: 5,
+                tag: null,
+                image: "https://s.yimg.com/ny/api/res/1.2/1.Xz0Sl6_DLkQ1KtNbsGIw--/YXBwaWQ9aGlnaGxhbmRlcjt3PTY0MDtoPTgwMDtjZj13ZWJw/https://media.zenfs.com/en/fourfourtwo_376/a13d2e52fd493f184c45e6da4af79a86"
+            },
+            {
+                name: "Tottenham 25/26",
+                category: "Nike",
+                currentPrice: 1800,
+                oldPrice: null,
+                rating: 4,
+                tag: "New",
+                image: "https://cdn.media.amplience.net/i/frasersdev/37604003_o_a4?fmt=auto&upscale=false&w=767&h=767&sm=scaleFit&$h-ttl$"
+            },
+            {
+                name: "PSG 25/26",
+                category: "Nike",
+                currentPrice: 1500,
+                oldPrice: null,
+                rating: 3.5,
+                tag: "Sale",
+                image: "https://static.nike.com/a/images/t_PDP_936_v1/f_auto,q_auto:eco/deee0b98-0121-4deb-b52f-f34724e7d3b9/PSG+M+NK+DF+JSY+SS+STAD+HM.png"
+            },
+            {
+                name: "Inter Milan",
+                category: "Nike",
+                currentPrice: 1500,
+                oldPrice: null,
+                rating: 4.2,
+                tag: null,
+                image: "https://static.nike.com/a/images/t_PDP_936_v1/f_auto,q_auto:eco/bbfd4b21-1900-4fda-b8a1-6b3f7e273824/INTER+W+NK+DF+STAD+JSY+SS+AW.png"
+            },
+            {
+                name: "Manchester City",
+                category: "Puma",
+                currentPrice: 2000,
+                oldPrice: null,
+                rating: 4.8,
+                tag: null,
+                image: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/780338/01/mod01/fnd/PNA/fmt/png/Manchester-City-25/26-Home-Jersey-Men"
+            },
+            {
+                name: "AC Milan",
+                category: "Puma",
+                currentPrice: 2000,
+                oldPrice: null,
+                rating: 4.7,
+                tag: "New",
+                image: "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_2000,h_2000/global/779970/02/mod01/fnd/EEA/fmt/png/AC-Milan-25/26-Authentic-Away-Jersey-Men"
+            },
+            {
+                name: "dortmund",
+                category: "Puma",
+                currentPrice: 1500,
+                oldPrice: null,
+                rating: 4.0,
+                tag: null,
+                image: "https://www.footballshirtculture.com/images/cwgallery/4199-borussia-dortmund-25-26-puma-home-kit/4199_borussia_dortmund_25_26_puma_home_kit_b.jpg"
+            },
+            {
+                name: "Germany",
+                category: "Nation",
+                currentPrice: 1500,
+                oldPrice: null,
+                rating: 3.9,
+                tag: null,
+                image: "https://championskit.in/cdn/shop/files/Snapinsta.app-432801467_954904556340792_6813264059805756585_n_1080.jpg?v=1725712789&width=533"
+            }
+        ];
+
+        // Function to show a custom message box
+        function showMessage(message) {
+            let msgBox = document.querySelector('.message-box');
+            if (!msgBox) {
+                msgBox = document.createElement('div');
+                msgBox.classList.add('message-box');
+                document.body.appendChild(msgBox);
+            }
+            msgBox.textContent = message;
+            msgBox.classList.add('show');
+            setTimeout(() => {
+                msgBox.classList.remove('show');
+            }, 3000); // Message disappears after 3 seconds
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Function to render products
+        function displayProducts(products) {
+            const productsGrid = document.getElementById('products-grid');
+            productsGrid.innerHTML = ''; // Clear current products
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+
+                let oldPriceHtml = '';
+                if (product.oldPrice) {
+                    oldPriceHtml = `<span class="old-price">NPR ${product.oldPrice}</span>`;
+                }
+
+                let productTagHtml = '';
+                if (product.tag) {
+                    productTagHtml = `<span class="product-tag">${product.tag}</span>`;
+                }
+
+                let ratingStars = '';
+                const fullStars = Math.floor(product.rating);
+                const hasHalfStar = product.rating % 1 !== 0;
+
+                for (let i = 0; i < fullStars; i++) {
+                    ratingStars += '<i class="fas fa-star"></i>';
+                }
+                if (hasHalfStar) {
+                    ratingStars += '<i class="fas fa-star-half-alt"></i>';
+                }
+                for (let i = 0; i < (5 - fullStars - (hasHalfStar ? 1 : 0)); i++) {
+                    ratingStars += '<i class="far fa-star"></i>';
+                }
+
+
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        ${productTagHtml}
+                        <img src="${product.image}" onerror="this.onerror=null;this.src='https://placehold.co/300x300/e0e0e0/555555?text=No+Image';" alt="${product.name}" />
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">${product.category}</span>
+                        <h3>${product.name}</h3>
+                        <div class="product-rating">
+                            ${ratingStars}
+                        </div>
+                        <div class="product-price">
+                            ${oldPriceHtml}
+                            <span class="current-price">NPR ${product.currentPrice}</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+
+            // Re-attach add to cart listeners for new elements
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const productName = event.target.closest('.product-card').querySelector('h3').textContent;
+                    showMessage(`${productName} has been added to your cart!`);
+                });
+            });
+        }
+
+        // Filter products by category
+        const categoryFilterLinks = document.querySelectorAll('#category-filter a');
+        categoryFilterLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const filterCategory = e.target.dataset.filter;
+                let filteredProducts = productsData;
+                if (filterCategory !== "All") {
+                    filteredProducts = productsData.filter(product => product.category === filterCategory);
+                }
+                displayProducts(filteredProducts);
+            });
+        });
+
+        // Filter products by price range (placeholder, actual filtering would need refinement)
+        const priceFilterLinks = document.querySelectorAll('#price-filter a');
+        priceFilterLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const minPrice = parseInt(e.target.dataset.filterMin);
+                const maxPrice = parseInt(e.target.dataset.filterMax);
+                const filteredProducts = productsData.filter(product =>
+                    product.currentPrice >= minPrice && product.currentPrice <= maxPrice
+                );
+                displayProducts(filteredProducts);
+                showMessage(`Filtered by price range: NPR ${minPrice} - NPR ${maxPrice}`);
+            });
+        });
+
+        // Filter products by size (placeholder, actual filtering would need products to have sizes)
+        const sizeFilterLinks = document.querySelectorAll('#size-filter a');
+        sizeFilterLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const filterSize = e.target.dataset.filter;
+                // In a real application, you'd filter products based on an availableSizes array or similar
+                showMessage(`Filtered by size: ${filterSize} (functionality for size filtering needs product data enrichment)`);
+                displayProducts(productsData); // Display all products for now
+            });
+        });
+
+
+        // Sort products
+        const sortSelect = document.getElementById('sort');
+        sortSelect.addEventListener('change', (e) => {
+            const sortBy = e.target.value;
+            let sortedProducts = [...productsData]; // Create a copy to sort
+
+            if (sortBy === 'price-asc') {
+                sortedProducts.sort((a, b) => a.currentPrice - b.currentPrice);
+            } else if (sortBy === 'price-desc') {
+                sortedProducts.sort((a, b) => b.currentPrice - a.currentPrice);
+            } else if (sortBy === 'name-asc') {
+                sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+            }
+            // 'featured' will display original order
+
+            displayProducts(sortedProducts);
+        });
+
+        // Accordion functionality for filter groups
+        const filterGroupHeaders = document.querySelectorAll('.filter-group h3');
+        filterGroupHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const parentGroup = header.closest('.filter-group');
+                parentGroup.classList.toggle('active');
+            });
+        });
+
+        // Initial display of all products
+        document.addEventListener('DOMContentLoaded', () => {
+            displayProducts(productsData);
+        });
+    </script>
+</body>
+
+</html>

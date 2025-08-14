@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Edition - NEXTERA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #111;
+            --secondary: #fff;
+            --accent: #ff0000;
+            --text: #333;
+            --light-gray: #f5f5f5;
+            --dark-gray: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--text);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .header-icons a {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .header-icons a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Special Edition Hero Section */
+        .special-hero {
+            position: relative;
+            width: 100%;
+            height: 450px; /* Slightly shorter than main hero for a distinct feel */
+            background-image: url('https://preview.thenewsmarket.com/Previews/ADID/StillAssets/1920x1080/669240_v2.jpg'); /* Iconic sports moment or vintage stadium */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--secondary);
+            margin-bottom: 4rem;
+        }
+
+        .special-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6); /* Darker overlay for text readability */
+            z-index: 1;
+        }
+
+        .special-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .special-hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .special-hero-content p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .special-hero-content .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--accent);
+            color: var(--secondary);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .special-hero-content .btn:hover {
+            background-color: #d90000;
+        }
+
+        /* Products Grid (similar to main products, but perhaps with subtle differences) */
+        .special-products-section {
+            padding: 2rem 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative; /* For the new "Rare" tag */
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-tag { /* General product tag, used for "Limited" etc. */
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--accent);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-tag.rare { /* Specific style for a "Rare" tag */
+            background-color: #007bff; /* Blue */
+            font-size: 0.75rem;
+            padding: 0.25rem 0.7rem;
+            top: 0.75rem;
+            right: 0.75rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description { /* New style for short description */
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+            height: 40px; /* Fixed height for consistent card size */
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price .old-price {
+            text-decoration: line-through;
+            color: var(--dark-gray);
+            margin-right: 0.5rem;
+        }
+
+        .product-rating {
+            color: gold;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--accent);
+        }
+
+        /* Message Box */
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: var(--light-gray);
+            padding: 4rem 2rem 2rem;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p {
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--dark-gray);
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .special-hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .special-hero-content p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                position: relative;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                padding: 1rem 2rem;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .special-hero {
+                height: 350px;
+            }
+
+            .special-hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .special-hero-content p {
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr; /* Single column on small screens */
+            }
+
+            .product-img {
+                height: 250px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .special-hero {
+                height: 300px;
+            }
+            .special-hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .special-hero-content p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">NEXTERA</a>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="specialeditionn.html">Special Edition</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="login.html"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Special Edition Hero Section -->
+        <section class="special-hero">
+            <div class="special-hero-content">
+                <h1>Beyond the Game: Special Edition Kits</h1>
+                <p>Unearth the legacy with our exclusive collection of rare, retro, and iconic jerseys. Each piece tells a story of triumph, passion, and unparalleled sporting history.</p>
+                <a href="#special-products" class="btn">Explore The Collection</a>
+            </div>
+        </section>
+
+        <!-- Special Edition Products -->
+        <section class="special-products-section" id="special-products">
+            <div class="section-title">
+                <h2>Our Special Collection</h2>
+                <p>Discover jerseys that transcended the game, limited in quantity and rich in history.</p>
+            </div>
+
+            <div class="products-grid" id="special-products-grid">
+                <!-- Special Edition Products will be loaded here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <div class="message-box" id="custom-message-box"></div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>NEXTERA</h3>
+                <p>High-performance sportswear designed for athletes who demand excellence in every movement.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#">Men's Collection</a></li>
+                    <li><a href="#">Women's Collection</a></li>
+                    <li><a href="#">Kids' Collection</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Product Care</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Store Locator</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 NEXTERA. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of
+                    Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for special edition products
+        const specialEditionProducts = [
+            {
+                name: "1998 Brazil Home Jersey (Ronaldo)",
+                description: "An iconic piece from Brazil's unforgettable '98 campaign, worn by the legendary Ronaldo. A must-have for collectors.",
+                currentPrice: 7500,
+                oldPrice: null,
+                rating: 5,
+                tag: "Rare",
+                image: "https://images.prodirectsport.com/ProductImages/Main/1015253_Main_1825252.jpg"
+            },
+            {
+                name: "manchester-united-1998-2000",
+                description: "The iconic yet divisive Manchester United kit from 1998-2000, remembered for its bold and unconventional design—a true piece of football history.",
+                currentPrice: 5800,
+                oldPrice: null,
+                rating: 4.8,
+                tag: "Iconic",
+                image: "https://www.myretrojersey.com/wp-content/uploads/2022/09/98-99-manu-long-3-1000x1000-1.jpg"
+            },
+            {
+                name: "1986 Argentina Home Jersey (Maradona)",
+                description: "The shirt of a legend, synonymous with the 'Hand of God' and the 'Goal of the Century'. True vintage, extremely rare.",
+                currentPrice: 6000,
+                oldPrice: null,
+                rating: 5,
+                tag: "Vintage",
+                image: "https://i.ebayimg.com/images/g/iSwAAOSwlO9lVTah/s-l400.jpg"
+            },
+            {
+                name: "2002 Japan Home Kit (Blue Flame)",
+                description: "The striking 'Blue Flame' design from the 2002 World Cup, co-hosted by Japan. A standout in football kit aesthetics.",
+                currentPrice: 4200,
+                oldPrice: null,
+                rating: 4.6,
+                tag: "Retro",
+                image: "https://i.ebayimg.com/images/g/SYgAAOSwunVnyhTC/s-l1200.jpg"
+            },
+            {
+                name: "1990 Germany Home Jersey (Graphic)",
+                description: "The iconic geometric pattern from West Germany's 1990 World Cup triumph. A timeless design for collectors.",
+                currentPrice: 6500,
+                oldPrice: null,
+                rating: 4.9,
+                tag: "Classic",
+                image: "https://redravenstore.in/cdn/shop/files/Germany1990HomeRetroJersey3.jpg?v=1726936419"
+            },
+            {
+                name: "1988 Netherlands Home Jersey (Geometric)",
+                description: "The unforgettable bright orange jersey with abstract graphics worn by the EURO '88 winners. A vibrant piece of history.",
+                currentPrice: 7000,
+                oldPrice: null,
+                rating: 4.7,
+                tag: "Iconic",
+                image: "https://asphaltsocialklub.com/cdn/shop/files/Netherlands-Home-Model-Shot-on-product-page.jpg?v=1689954303&width=1200"
+            },
+            {
+                name: "1996 Nigeria Olympic Team Jersey",
+                description: "The 'Dream Team' kit from the 1996 Atlanta Olympics, where Nigeria made history winning gold. Distinctive and sought-after.",
+                currentPrice: 4800,
+                oldPrice: null,
+                rating: 4.5,
+                tag: "Retro",
+                image: "https://retrofootball-shirts.com/cdn/shop/files/Nigeria_Home_Shirt_-_1996_800x.webp?v=1740564738"
+            },
+            {
+                name: "2000 France Home Jersey (Zidane)",
+                description: "The elegant kit worn by Zinedine Zidane and the reigning world and European champions. A symbol of French dominance.",
+                currentPrice: 5500,
+                oldPrice: null,
+                rating: 4.7,
+                tag: "Classic",
+                image: "https://retroriginalfootball.com/cdn/shop/files/PXL_20250210_182402060_1000x.jpg?v=1739213293"
+            }
+        ];
+
+        // Function to show a custom message box
+        function showMessage(message, isError = false) {
+            let msgBox = document.getElementById('custom-message-box');
+            if (!msgBox) { // Fallback if element not found (shouldn't happen if ID is consistent)
+                msgBox = document.createElement('div');
+                msgBox.classList.add('message-box');
+                msgBox.id = 'custom-message-box';
+                document.body.appendChild(msgBox);
+            }
+            msgBox.textContent = message;
+            if (isError) {
+                msgBox.style.backgroundColor = '#d32f2f'; // Red for errors
+            } else {
+                msgBox.style.backgroundColor = 'var(--primary)'; // Default for success/info
+            }
+            msgBox.classList.add('show');
+            setTimeout(() => {
+                msgBox.classList.remove('show');
+            }, 3000); // Message disappears after 3 seconds
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Function to render special edition products
+        function displaySpecialEditionProducts(products) {
+            const productsGrid = document.getElementById('special-products-grid');
+            productsGrid.innerHTML = ''; // Clear current products
+
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.classList.add('product-card');
+
+                let oldPriceHtml = '';
+                if (product.oldPrice) {
+                    oldPriceHtml = `<span class="old-price">NPR ${product.oldPrice}</span>`;
+                }
+
+                let productTagHtml = '';
+                if (product.tag) {
+                    // Add specific class for "Rare" tag if needed for distinct styling
+                    const tagClass = product.tag.toLowerCase().includes('rare') ? 'rare' : '';
+                    productTagHtml = `<span class="product-tag ${tagClass}">${product.tag}</span>`;
+                }
+
+                let ratingStars = '';
+                const fullStars = Math.floor(product.rating);
+                const hasHalfStar = product.rating % 1 !== 0;
+
+                for (let i = 0; i < fullStars; i++) {
+                    ratingStars += '<i class="fas fa-star"></i>';
+                }
+                if (hasHalfStar) {
+                    ratingStars += '<i class="fas fa-star-half-alt"></i>';
+                }
+                for (let i = 0; i < (5 - fullStars - (hasHalfStar ? 1 : 0)); i++) {
+                    ratingStars += '<i class="far fa-star"></i>';
+                }
+
+                productCard.innerHTML = `
+                    <div class="product-img">
+                        ${productTagHtml}
+                        <img src="${product.image}" onerror="this.onerror=null;this.src='https://placehold.co/300x300/e0e0e0/555555?text=No+Image';" alt="${product.name}" />
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-rating">
+                            ${ratingStars}
+                        </div>
+                        <div class="product-price">
+                            ${oldPriceHtml}
+                            <span class="current-price">NPR ${product.currentPrice}</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                `;
+                productsGrid.appendChild(productCard);
+            });
+
+            // Re-attach add to cart listeners for new elements
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const productName = event.target.closest('.product-card').querySelector('h3').textContent;
+                    showMessage(`${productName} has been added to your cart!`);
+                });
+            });
+        }
+
+        // Initial display of special edition products
+        document.addEventListener('DOMContentLoaded', () => {
+            displaySpecialEditionProducts(specialEditionProducts);
+        });
+    </script>
+</body>
+
+</html>

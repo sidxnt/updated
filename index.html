@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXTERA - Premium Sportswear</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #111;
+            --secondary: #fff;
+            --accent: #ff0000;
+            --text: #333;
+            --light-gray: #f5f5f5;
+            --dark-gray: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: var(--text);
+            overflow-x: hidden;
+            display: flex; /* Added for footer to stick to bottom */
+            flex-direction: column; /* Added for footer to stick to bottom */
+            min-height: 100vh; /* Added for footer to stick to bottom */
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .header-icons a {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .header-icons a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            background-color: #000; /* Fallback for no image */
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out; /* Smooth transition for slides */
+            display: flex; /* Use flex to center content */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute; /* Image behind content and overlay */
+            z-index: 1;
+        }
+
+        .slide-content {
+            position: relative; /* Above image and overlay */
+            z-index: 3;
+            max-width: 80%;
+            padding: 20px;
+            box-sizing: border-box; /* Include padding in width */
+        }
+
+        .slide::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Dark overlay for text readability */
+            z-index: 2;
+        }
+
+        .slide-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Text shadow for better readability */
+        }
+
+        .slide-content p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: var(--accent); /* Using CSS variable for consistency */
+            color: var(--secondary);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .btn:hover {
+            background-color: #d90000; /* Darker red on hover */
+        }
+
+        /* Slider Pagination Dots */
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4; /* Above slides, below content */
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.5); /* Semi-transparent white */
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.8); /* Subtle border */
+        }
+
+        .dot.active {
+            background-color: var(--accent); /* Accent color for active dot */
+            transform: scale(1.2); /* Slightly larger for active dot */
+            border-color: var(--accent);
+        }
+        .dot:hover:not(.active) {
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Message Box */
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Featured Products */
+        .featured-section {
+            padding: 4rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            height: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-img img {
+            transform: scale(1.05);
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--accent);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-category {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-price .old-price {
+            text-decoration: line-through;
+            color: var(--dark-gray);
+            margin-right: 0.5rem;
+        }
+
+        .product-rating {
+            color: gold;
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--accent);
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: var(--primary);
+            color: var(--secondary);
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-container h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .newsletter-container p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: var(--light-gray);
+        }
+
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            border-radius: 30px 0 0 30px;
+        }
+
+        .newsletter-form button {
+            padding: 0 1.5rem;
+            background-color: var(--accent);
+            color: var(--secondary);
+            border: none;
+            border-radius: 0 30px 30px 0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .newsletter-form button:hover {
+            background-color: #d90000;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: var(--light-gray);
+            padding: 4rem 2rem 2rem;
+            margin-top: auto; /* Pushes footer to the bottom */
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-col h3 {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--dark-gray);
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--light-gray);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-slider {
+                height: 60vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: row;
+                position: relative;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                padding: 1rem 2rem;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-slider {
+                height: 50vh;
+            }
+
+            .slide-content h2 {
+                font-size: 2rem;
+            }
+
+            .slide-content p {
+                font-size: 1rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .newsletter-form input,
+            .newsletter-form button {
+                border-radius: 30px;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-slider {
+                height: 40vh; /* Made it shorter for very small screens */
+            }
+            .slide-content h2 {
+                font-size: 1.8rem;
+            }
+            .slide-content p {
+                font-size: 0.9rem;
+            }
+
+            .product-img {
+                height: 250px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <a href="index.html" class="logo">NEXTERA</a>
+
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="specialedition.html">Special Edition</a></li>
+                    <li><a href="contact.html">Contact us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="login.html"><i class="fas fa-user"></i></a>
+                <a href="#"><i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Slider -->
+        <section class="hero-slider">
+            <div class="slide active" data-slide-index="0">
+                <img src="https://static.nike.com/a/images/w_1920,c_limit/ewrqm10cmjoct9if6x98/image.jpg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1200x500/000000/FFFFFF?text=Slide+1';"
+                    alt="Athlete running at sunrise wearing Nextera performance gear with red and black design" />
+                <div class="slide-content">
+                    <h2>New Arrivals</h2>
+                    <p>Discover our latest collection of premium sportswear designed for peak performance</p>
+                    <a href="products.html" class="btn">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="slide" data-slide-index="1">
+                <img src="https://ideogram.ai/assets/image/lossless/response/ka99sNMATVur-NPaUJwVsw"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1200x500/000000/FFFFFF?text=Slide+2';"
+                    alt="Sports apparel display showing variety of Nextera athletic wear with modern designs" />
+                <div class="slide-content">
+                    <h2>Exclusive Offers</h2>
+                    <p>Limited time discounts on our best-selling products</p>
+                    <a href="products.html" class="btn">Shop Sale</a>
+                </div>
+            </div>
+
+            <div class="slide" data-slide-index="2">
+                <img src="https://sneakernews.com/wp-content/uploads/2015/09/anthony-davis-air-max-audacity-red-bull-1.jpg"
+                    onerror="this.onerror=null;this.src='https://placehold.co/1200x500/000000/FFFFFF?text=Slide+3';"
+                    alt="Close-up of woman training outdoors wearing Nextera sports bra and leggings" />
+                <div class="slide-content">
+                    <h2>Summer Collection</h2>
+                    <p>Lightweight and breathable fabrics for your summer workouts</p>
+                    <a href="products.html" class="btn">Explore</a>
+                </div>
+            </div>
+
+            <!-- Slider Pagination Dots -->
+            <div class="slider-dots">
+                <!-- Dots will be generated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-section">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+                <p>High-performance sportswear designed to enhance your athletic journey</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="product-tag">New</span>
+                        <img src="https://assets.adidas.com/images/w_450,f_auto,q_auto/08f8a166436a41898e509b393a506e24_9366/JF1291_HM1.jpg"
+                            onerror="this.onerror=null;this.src='https://placehold.co/300x300/e0e0e0/555555?text=Product+1';"
+                            alt="Red and black Nextera running shoes with futuristic design elements" />
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category"> Kits</span>
+                        <h3> Football Kits</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="product-price">
+                            <span class="old-price"> NPR 2000</span>
+                            <span class="current-price">NPR 1500</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://brand.assets.adidas.com/image/upload/f_auto,q_auto:best,fl_lossy/if_w_gt_1920,w_1920/football_fw24_f50_launch_pdp_story_statement_image_predator_elite_l_d_32e9d9d1a2.jpg"
+                            onerror="this.onerror=null;this.src='https://placehold.co/300x300/e0e0e0/555555?text=Product+2';"
+                            alt="Black compression tights with Nextera logo detailing on the thigh" />
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category"> Football Boots</span>
+                        <h3> Adidas predator</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price"> NPR 3500</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <span class="product-tag">Sale</span>
+                        <img src="https://media.wwdjapan.com/wp-content/uploads/2024/06/22151201/03_adidas_jfa_145093_4-5.jpg"
+                            onerror="this.onerror=null;this.src='https://placehold.co/300x300/e0e0e0/555555?text=Product+3';"
+                            alt="Gray basketball jersey with Nextera branding in red trim" />
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category"> National Kits</span>
+                        <h3> Japan </h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <div class="product-price">
+                            <span class="old-price">NPR 2000</span>
+                            <span class="current-price">NPR 1500</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="https://mufc-live.cdn.scayle.cloud/images/3bc94d62e434a947cf9520f097d73a52.jpg?quality=75"
+                            onerror="this.onerror=null;this.src='https://placehold.co/300x300/e0e0e0/555555?text=Product+4';"
+                            alt="Blue athletic shorts with white Nextera logo and side stripes" />
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Training Gears</span>
+                        <h3>Athletic Suits</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">NPR 1800</span>
+                        </div>
+                        <button class="add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="newsletter-container">
+                <h2>Join Our Community</h2>
+                <p>Subscribe to our newsletter and get 10% off your first order plus exclusive offers</p>
+                <form class="newsletter-form">
+                    <input type="email" id="newsletter-email" placeholder="Enter your email address">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div class="message-box" id="custom-message-box"></div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>NEXTERA</h3>
+                <p>High-performance sportswear designed for athletes who demand excellence in every movement.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <ul>
+                    <li><a href="#">Men's Collection</a></li>
+                    <li><a href="#">Women's Collection</a></li>
+                    <li><a href="#">Kids' Collection</a></li>
+                    <li><a href="#">Accessories</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">Product Care</a></li>
+                    <li><a href="#">Size Guide</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Store Locator</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 NEXTERA. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of
+                    Service</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Utility Function: Custom Message Box ---
+        function showMessage(message, isError = false) {
+            let msgBox = document.getElementById('custom-message-box');
+            if (!msgBox) {
+                msgBox = document.createElement('div');
+                msgBox.classList.add('message-box');
+                msgBox.id = 'custom-message-box';
+                document.body.appendChild(msgBox);
+            }
+            msgBox.textContent = message;
+            if (isError) {
+                msgBox.style.backgroundColor = '#d32f2f'; // Red for errors
+            } else {
+                msgBox.style.backgroundColor = 'var(--primary)'; // Default for success/info
+            }
+            msgBox.classList.add('show');
+            setTimeout(() => {
+                msgBox.classList.remove('show');
+            }, 3000); // Message disappears after 3 seconds
+        }
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // --- Hero Slider Functionality ---
+        const slides = document.querySelectorAll('.slide');
+        const sliderDotsContainer = document.querySelector('.slider-dots');
+        let currentSlide = 0;
+        const slideIntervalTime = 3000; // 3 seconds for automatic slide change
+        let slideTimer; // To hold the interval ID
+
+        // Function to create pagination dots
+        function createDots() {
+            slides.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                dot.dataset.slideIndex = index; // Store index for navigation
+                sliderDotsContainer.appendChild(dot);
+                dot.addEventListener('click', () => {
+                    clearInterval(slideTimer); // Clear auto-slide on manual navigation
+                    goToSlide(index);
+                    startAutoSlide(); // Restart auto-slide after manual navigation
+                });
+            });
+        }
+
+        // Function to show a specific slide
+        function goToSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            updateDots(index);
+            currentSlide = index; // Update currentSlide index
+        }
+
+        // Function to update active dot
+        function updateDots(index) {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        // Function for automatic slide progression
+        function nextSlide() {
+            let nextIndex = (currentSlide + 1) % slides.length;
+            goToSlide(nextIndex);
+        }
+
+        // Function to start the automatic slide show
+        function startAutoSlide() {
+            slideTimer = setInterval(nextSlide, slideIntervalTime);
+        }
+
+        // --- Add to Cart Functionality ---
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const productName = button.parentElement.querySelector('h3').textContent;
+                showMessage(`${productName} has been added to your cart!`); // Using custom message box
+            });
+        });
+
+        // --- Newsletter Form Submission ---
+        const newsletterForm = document.querySelector('.newsletter-form');
+        const newsletterEmailInput = document.getElementById('newsletter-email');
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = newsletterEmailInput.value;
+            if (email) {
+                showMessage(`Thank you for subscribing with ${email}! You'll receive 10% off your first order.`); // Using custom message box
+                newsletterEmailInput.value = ''; // Clear input field
+            } else {
+                showMessage('Please enter a valid email address.', true);
+            }
+        });
+
+        // --- Initial Load Operations ---
+        document.addEventListener('DOMContentLoaded', () => {
+            createDots(); // Generate pagination dots
+            goToSlide(0); // Show the first slide and activate its dot
+            startAutoSlide(); // Start the automatic slider
+        });
+    </script>
+</body>
+
+</html>
